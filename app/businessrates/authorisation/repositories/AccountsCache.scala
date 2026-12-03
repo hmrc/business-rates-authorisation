@@ -18,6 +18,7 @@ package businessrates.authorisation.repositories
 
 import businessrates.authorisation.models.{Accounts, MongoLocalDateTimeFormat}
 import com.google.inject.ImplementedBy
+import org.mongodb.scala.ToSingleObservablePublisher
 import org.mongodb.scala.model.Filters._
 import org.mongodb.scala.model.Indexes.ascending
 import org.mongodb.scala.model.{Filters, IndexModel, IndexOptions, ReplaceOptions}

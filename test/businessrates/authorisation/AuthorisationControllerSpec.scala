@@ -39,10 +39,10 @@ class AuthorisationControllerSpec extends ControllerSpec with MockitoSugar {
 
   type AuthRetrievals = Option[String] ~ Option[String] ~ Option[AffinityGroup] ~ Enrolments
 
-  val testExternalId: String = randomShortString
-  val testGroupId: String = randomShortString
-  val organisation: Organisation = randomOrganisation
-  val person: Person = randomPerson
+  val testExternalId: String = getArbitrary(randomShortString)
+  val testGroupId: String = getArbitrary(randomShortString)
+  val organisation: Organisation = getArbitrary(randomOrganisation)
+  val person: Person = getArbitrary(randomPerson)
   val accounts: Accounts = Accounts(organisation.id, person.individualId, organisation, person)
 
   val ccaEnrolments: Enrolments = Enrolments(

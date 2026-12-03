@@ -21,11 +21,10 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 
 import java.time.{Instant, LocalDate, ZoneId, ZonedDateTime}
-import scala.language.implicitConversions
 
 trait ArbitraryDataGeneration {
 
-  implicit def getArbitrary[T](t: Gen[T]): T = t.sample.get
+  def getArbitrary[T](t: Gen[T]): T = t.sample.get
 
   def randomShortString: Gen[String] = Gen.listOfN(20, Gen.alphaNumChar).map(_.mkString)
   def randomNumericString: Gen[String] = Gen.listOfN(20, Gen.numChar).map(_.mkString)
