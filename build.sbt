@@ -56,7 +56,7 @@ lazy val it = project
   .settings(Test / classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.AllLibraryJars)
   .disablePlugins(sbt.plugins.JUnitXmlReportPlugin)
 
-val bootstrapPlayVersion = "10.8.0"
+val bootstrapPlayVersion = "10.9.0"
 
 lazy val compileDependencies = Seq(
   ws,
