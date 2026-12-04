@@ -1,19 +1,17 @@
-import play.sbt.PlayImport.{PlayKeys, _}
-import sbt.Keys._
-import sbt.Tests.{Group, SubProcess}
-import sbt._
-import uk.gov.hmrc.DefaultBuildSettings._
-import uk.gov.hmrc.SbtAutoBuildPlugin
-import uk.gov.hmrc.sbtdistributables.SbtDistributablesPlugin
-import uk.gov.hmrc.versioning.SbtGitVersioning
-import uk.gov.hmrc.versioning.SbtGitVersioning.autoImport.majorVersion
-
+import play.sbt.PlayImport.{PlayKeys, *}
+import sbt.*
+import sbt.Keys.*
 import uk.gov.hmrc.DefaultBuildSettings
+import uk.gov.hmrc.DefaultBuildSettings.*
+import uk.gov.hmrc.sbtdistributables.SbtDistributablesPlugin
+import uk.gov.hmrc.versioning.SbtGitVersioning.autoImport.majorVersion
 
 val appName = "business-rates-authorisation"
 
 ThisBuild / majorVersion := 0
 ThisBuild / scalaVersion := "3.3.7"
+
+ThisBuild / scalacOptions += "-Wconf:msg=Flag.*repeatedly:s"
 
 ThisBuild / excludeDependencies ++= Seq(
   // As of Play 3.0, groupId has changed to org.playframework; exclude transitive dependencies to the old artifacts
@@ -47,6 +45,7 @@ lazy val microservice = Project(appName, file("."))
     libraryDependencies ++= compileDependencies ++ testDependencies,
     retrieveManaged := true
   )
+  .settings(scalacOptions ++= Seq("-Wconf:msg=unused&src=routes/.*:s", "-Wconf:msg=unused&src=conf/.*:s"))
 
 lazy val it = project
   .enablePlugins(PlayScala)
@@ -60,14 +59,14 @@ val bootstrapPlayVersion = "10.9.0"
 
 lazy val compileDependencies = Seq(
   ws,
-  "uk.gov.hmrc"       %% "bootstrap-backend-play-30"    % bootstrapPlayVersion,
-  "org.typelevel"     %% "cats-core"                    % "2.13.0",
-  "uk.gov.hmrc.mongo" %% "hmrc-mongo-play-30"           % "2.14.0"
+  "uk.gov.hmrc"       %% "bootstrap-backend-play-30" % bootstrapPlayVersion,
+  "org.typelevel"     %% "cats-core"                 % "2.13.0",
+  "uk.gov.hmrc.mongo" %% "hmrc-mongo-play-30"        % "2.14.0"
 )
 
 lazy val testDependencies = Seq(
-  "uk.gov.hmrc"            %% "bootstrap-test-play-30" % bootstrapPlayVersion % Test,
-  "org.scalacheck"         %% "scalacheck"             % "1.20.0"             % Test
+  "uk.gov.hmrc"    %% "bootstrap-test-play-30" % bootstrapPlayVersion % Test,
+  "org.scalacheck" %% "scalacheck"             % "1.20.0"             % Test
 )
 
 ThisBuild / scalacOptions ++= Seq(
@@ -76,4 +75,7 @@ ThisBuild / scalacOptions ++= Seq(
   "-feature",
   "-Wconf:msg=Unused import:s,msg=.*defaultPrefix in class Routes is never used:s"
 )
-addCommandAlias("precommit", ";reload;coverage;scalafmt;Test/scalafmt;it/Test/scalafmt;test;it/Test/test;coverageReport")
+addCommandAlias(
+  "precommit",
+  ";reload;coverage;scalafmt;Test/scalafmt;it/Test/scalafmt;test;it/Test/test;coverageReport"
+)
