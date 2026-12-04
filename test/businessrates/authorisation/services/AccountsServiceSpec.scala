@@ -57,11 +57,11 @@ class AccountsServiceSpec
   val emptyEnrolments = Enrolments(Set.empty)
 
   "the request does not have a session id" should {
-    val organisation: Organisation = randomOrganisation
-    val person: Person = randomPerson
+    val organisation: Organisation = getArbitrary(randomOrganisation)
+    val person: Person = getArbitrary(randomPerson)
 
     "get the account data from the API and not cache it" in new TestSetup {
-      val (groupId, externalId): (String, String) = (randomShortString, randomShortString)
+      val (groupId, externalId): (String, String) = (getArbitrary(randomShortString), getArbitrary(randomShortString))
       val expected: Accounts = Accounts(organisation.id, person.individualId, organisation, person)
 
       when(mockModernisedConnector.getOrganisationByGGId(anyString())(any[HeaderCarrier], any[ExecutionContext]))
@@ -87,8 +87,10 @@ class AccountsServiceSpec
     "the user does not have an account" when {
       "the user has an HMRC-VOA-CCA enrolment" should {
         "call to update the backend with the new groupId and externalId" in new TestSetup {
-          val (groupId, externalId): (String, String) = (randomShortString, randomShortString)
-          val (person, organisation): (Person, Organisation) = (randomPerson, randomOrganisation)
+          val (groupId, externalId): (String, String) =
+            (getArbitrary(randomShortString), getArbitrary(randomShortString))
+          val (person, organisation): (Person, Organisation) =
+            (getArbitrary(randomPerson), getArbitrary(randomOrganisation))
           val expected: Accounts = Accounts(organisation.id, person.individualId, organisation, person)
 
           val testEnrolments = Enrolments(
@@ -136,7 +138,8 @@ class AccountsServiceSpec
       }
       "the user does not have an HMRC-VOA-CCA enrolment" should {
         "not cache the result" in new TestSetup {
-          val (groupId, externalId): (String, String) = (randomShortString, randomShortString)
+          val (groupId, externalId): (String, String) =
+            (getArbitrary(randomShortString), getArbitrary(randomShortString))
 
           when(mockModernisedConnector.getOrganisationByGGId(anyString())(any[HeaderCarrier], any[ExecutionContext]))
             .thenReturn(Future.successful(None))
@@ -158,8 +161,9 @@ class AccountsServiceSpec
 
     "the user has an account, and their account is not cached" should {
       "get the account data from the API and cache it" in new TestSetup {
-        val (groupId, externalId): (String, String) = (randomShortString, randomShortString)
-        val (person, organisation): (Person, Organisation) = (randomPerson, randomOrganisation)
+        val (groupId, externalId): (String, String) = (getArbitrary(randomShortString), getArbitrary(randomShortString))
+        val (person, organisation): (Person, Organisation) =
+          (getArbitrary(randomPerson), getArbitrary(randomOrganisation))
         val expected: Accounts = Accounts(organisation.id, person.individualId, organisation, person)
 
         when(
@@ -182,8 +186,9 @@ class AccountsServiceSpec
 
     "the user's account data is cached" should {
       "get the account data from the cache" in new TestSetup {
-        val (groupId, externalId): (String, String) = (randomShortString, randomShortString)
-        val (person, organisation): (Person, Organisation) = (randomPerson, randomOrganisation)
+        val (groupId, externalId): (String, String) = (getArbitrary(randomShortString), getArbitrary(randomShortString))
+        val (person, organisation): (Person, Organisation) =
+          (getArbitrary(randomPerson), getArbitrary(randomOrganisation))
         val expected: Accounts = Accounts(organisation.id, person.individualId, organisation, person)
 
         when(mockCache.get(sid)).thenReturn(Future.successful(Some(expected)))

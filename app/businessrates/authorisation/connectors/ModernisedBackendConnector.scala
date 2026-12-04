@@ -19,6 +19,7 @@ package businessrates.authorisation.connectors
 import businessrates.authorisation.models._
 import play.api.http.Status
 import play.api.libs.json.{Json, Reads}
+import play.api.libs.ws.writeableOf_JsValue
 import uk.gov.hmrc.http.HttpReads.Implicits._
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps, UpstreamErrorResponse}
